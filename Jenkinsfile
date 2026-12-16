@@ -10,7 +10,7 @@ pipeline {
     }
 
     environment {
-        GIT_REPO_URL = 'https://github.com/SayedAtwh/depi-project-finall.git'
+        GIT_REPO_URL = 'https://github.com/SayedAtwh/DentalOps-Cloud-Native-DevSecOps-Platform.git'
         GIT_BRANCH_NAME = 'main'
 
         DOCKERHUB_USER = 'sayedatwhdevops'
@@ -46,7 +46,7 @@ pipeline {
 
         stage('Code Checkout') {
             steps {
-                dir('Dental-Store/Dental-Store') {
+                dir('.') {
                     sh '''
                         echo "========== REPOSITORY INFO =========="
 
@@ -74,7 +74,7 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                dir('Dental-Store/Dental-Store') {
+                dir('.') {
                     sh '''
                         echo "Installing Dependencies..."
                         node --version
@@ -84,10 +84,9 @@ pipeline {
                 }
             }
         }
-
         stage('Unit Tests') {
             steps {
-                dir('Dental-Store/Dental-Store') {
+                dir('.') {
                     sh 'npm test'
                 }
             }
@@ -95,7 +94,7 @@ pipeline {
 
         stage('5. SonarQube Analysis') {
             steps {
-                dir('Dental-Store/Dental-Store') {
+                dir('.') {
                     script {
                         def scannerHome = tool "${SONAR_SCANNER_TOOL}"
                         withSonarQubeEnv("${SONARQUBE_SERVER}") {
@@ -129,7 +128,7 @@ pipeline {
 
         stage('7. Build Docker Images') {
             steps {
-                dir('Dental-Store/Dental-Store') {
+                dir('.') {
                     sh '''
                         docker build -f Dockerfile.front -t $DOCKERHUB_USER/dental-store-frontend:$IMAGE_VERSION .
                         docker build -f Dockerfile.backend -t $DOCKERHUB_USER/dental-store-backend:$IMAGE_VERSION .
@@ -332,7 +331,7 @@ pipeline {
         
         stage('13. Update Kubernetes Manifest') {
             steps {
-                dir('Dental-Store/Dental-Store') {
+                dir('.') {
                     withCredentials([
                         string(credentialsId: 'AWS_ACCESS_KEY_ID', variable: 'AWS_ACCESS_KEY_ID'),
                         string(credentialsId: 'AWS_SECRET_ACCESS_KEY', variable: 'AWS_SECRET_ACCESS_KEY')

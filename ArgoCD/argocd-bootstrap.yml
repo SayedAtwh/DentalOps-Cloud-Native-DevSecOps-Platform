@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: argocd-bootstrab-dental-store
+  name: argocd-bootstrap-dental-store
   namespace: argocd
   labels:
     app: dental-store
