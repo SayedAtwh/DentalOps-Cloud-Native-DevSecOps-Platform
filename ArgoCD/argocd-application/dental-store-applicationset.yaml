@@ -29,15 +29,15 @@ spec:
     - list:
         elements:
           - name: argocd-database-app-dental-store
-            path: Dental-Store/K8S/k8s-database
+            path: K8S/k8s-database
             tier: database
 
           - name: argocd-backend-app-dental-store
-            path: Dental-Store/K8S/k8s-backend
+            path: K8S/k8s-backend
             tier: backend
 
           - name: argocd-frontend-app-dental-store
-            path: Dental-Store/K8S/k8s-frontend
+            path: K8S/k8s-frontend
             tier: frontend
 
   template:
@@ -50,7 +50,7 @@ spec:
       project: default
 
       source:
-        repoURL: https://github.com/SayedAtwh/depi-project-finall.git
+        repoURL: https://github.com/SayedAtwh/DentalOps-Cloud-Native-DevSecOps-Platform.git
         targetRevision: main
         path: "{{path}}"
         directory:
